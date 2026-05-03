@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Add Note</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: #667eea;
+}
+.container {
+    width: 40%;
+    margin: 100px auto;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+}
+.top {
+    display: flex;
+    justify-content: space-between;
+}
+input, textarea {
+    width: 100%;
+    padding: 10px;
+    margin: 5px 0;
+}
+button {
+    width: 100%;
+    padding: 10px;
+    background: blue;
+    color: white;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<div class="top">
+    <a href="{% url 'notes' %}">📒 View Notes</a>
+    <a href="{% url 'logout' %}">Logout</a>
+</div>
+
+<h2>Add Note</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    <input type="text" name="title" placeholder="Title" required>
+    <textarea name="content" placeholder="Content" required></textarea>
+    <button>Add Note</button>
+</form>
+
+</div>
+
+</body>
+</html>

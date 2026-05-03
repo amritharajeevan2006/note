@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head> <center>NOTES</center>
+<title>Login</title>
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+
+    /* 🌄 BACKGROUND IMAGE */
+    background: url("https://img.freepik.com/free-photo/laptop-office-plant-black-background-top-view_169016-34505.jpg?semt=ais_hybrid&w=740&q=80") no-repeat center center fixed;
+    background-size: cover;
+}
+.container {
+    width: 300px;
+    margin: 100px auto;
+    background: white;
+    padding: 40px;
+    border-radius: 10px;
+}
+input, button {
+    width: 100%;
+    padding: 10px;
+    margin: 5px 0;
+}
+button {
+    background: rgb(127, 127, 188);
+    color: white;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+<form method="POST">
+    {% csrf_token %}
+    <h2>Login</h2>
+
+    <input type="text" name="username" placeholder="Username">
+    <input type="password" name="password" placeholder="Password">
+
+    <button>Login</button>
+
+    {% if error %}
+    <p style="color:red;">{{ error }}</p>
+    {% endif %}
+
+    <a href="{% url 'register' %}">Register</a>
+</form>
+</div>
+
+</body>
+</html>

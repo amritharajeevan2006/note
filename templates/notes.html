@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Notes</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+
+    /* 🌄 BACKGROUND IMAGE */
+    background: url("https://images.unsplash.com/photo-1507842217343-583bb7270b66") no-repeat center center fixed;
+    background-size: cover;
+}
+
+.container{
+    width:80%;
+    margin:auto;
+}
+
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:30px;
+    color:white;
+}
+
+.header h1{
+    font-size:42px;
+}
+
+.top-links a{
+    text-decoration:none;
+    color:white;
+    margin-left:15px;
+    padding:10px 18px;
+    border-radius:8px;
+    font-weight:600;
+}
+
+.add-btn-top{
+    background:#28a745;
+}
+
+.logout-btn{
+    background:#dc3545;
+}
+
+.search-sort{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:30px;
+    gap:20px;
+}
+
+.search-box{
+    display:flex;
+    flex:1;
+}
+
+.search-box input{
+    flex:1;
+    padding:14px;
+    border:none;
+    border-radius:10px 0 0 10px;
+    outline:none;
+}
+
+.search-box button{
+    padding:14px 22px;
+    border:none;
+    background:#007bff;
+    color:white;
+    border-radius:0 10px 10px 0;
+    cursor:pointer;
+}
+
+.sort-box select{
+    padding:14px;
+    border:none;
+    border-radius:10px;
+}
+
+.notes-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(350px,1fr));
+    gap:25px;
+}
+
+.note{
+    background:white;
+    border-radius:18px;
+    padding:25px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+
+.note-date{
+    color:gray;
+    font-size:13px;
+    margin-bottom:15px;
+}
+
+.note input,
+.note textarea{
+    width:100%;
+    padding:12px;
+    margin-bottom:12px;
+    border:1px solid #ddd;
+    border-radius:8px;
+    font-size:15px;
+}
+
+.note textarea{
+    resize:none;
+    min-height:120px;
+}
+
+.edit-btn{
+    width:100%;
+    padding:12px;
+    background:#f39c12;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    margin-bottom:12px;
+    font-weight:600;
+}
+
+.btn-group{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+}
+
+.delete-btn,
+.update-btn{
+    flex:1;
+    padding:12px;
+    border:none;
+    color:white;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:600;
+}
+
+.delete-btn{
+    background:#dc3545;
+}
+
+.update-btn{
+    background:#28a745;
+}
+</style>
+
+<script>
+function enableEdit(id){
+    document.getElementById("title_"+id).removeAttribute("readonly");
+    document.getElementById("content_"+id).removeAttribute("readonly");
+}
+</script>
+
+</head>
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>📝 My Notes</h1>
+
+        <div class="top-links">
+            <a href="{% url 'dashboard' %}" class="add-btn-top">+ Add Note</a>
+            <a href="{% url 'logout' %}" class="logout-btn">Logout</a>
+        </div>
+    </div>
+
+    <div class="search-sort">
+
+        <form method="GET" class="search-box">
+            <input type="text" name="q" placeholder="Search notes..." value="{{ request.GET.q }}">
+            <button>Search</button>
+        </form>
+
+        <form method="GET" class="sort-box">
+            <select name="sort" onchange="this.form.submit()">
+                <option value="">Newest</option>
+                <option value="old" {% if request.GET.sort == 'old' %}selected{% endif %}>Oldest</option>
+            </select>
+        </form>
+
+    </div>
+
+    <div class="notes-grid">
+
+        {% for note in notes %}
+        <div class="note">
+
+            <p class="note-date">
+                {{ note.created_at|date:"M d, Y • H:i" }}
+            </p>
+
+            <form method="POST">
+                {% csrf_token %}
+                <input type="hidden" name="id" value="{{ note.id }}">
+
+                <input type="text"
+                       id="title_{{note.id}}"
+                       name="title"
+                       value="{{ note.title }}"
+                       readonly>
+
+                <textarea
+                    id="content_{{note.id}}"
+                    name="content"
+                    readonly>{{ note.content }}</textarea>
+
+                <button type="button"
+                        class="edit-btn"
+                        onclick="enableEdit({{note.id}})">
+                    Edit Note
+                </button>
+
+                <div class="btn-group">
+                    <button name="action"
+                            value="delete"
+                            class="delete-btn">
+                        Delete
+                    </button>
+
+                    <button name="action"
+                            value="update"
+                            class="update-btn">
+                        Update
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+        {% endfor %}
+
+    </div>
+
+</div>
+
+</body>
+</html>
